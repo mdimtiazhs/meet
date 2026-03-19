@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2D5016">
+<meta name="description" content="দৈনিক উৎপাদনশীলতা শিট — আপনার প্রতিদিনের পরিকল্পনা, সিলেবাস ও ইতিহাস এক জায়গায়">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="প্রোডাক্টিভিটি">
+<link rel="manifest" href="manifest.json">
+<title>দৈনিক উৎপাদনশীলতা শিট</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F4EF;--sur:#fff;--sur2:#F0ECE4;
+  --tx:#1C1A17;--mu:#7A7368;--fa:#B0A99E;
+  --bd:#DDD8CF;--bd2:#C5BEB3;
+  --gn:#2D5016;--gnl:#E8F0DF;--gnm:#5A8A2E;
+  --go:#C47A1A;--gol:#FDF3E0;--god:#5C3A00;--gob:#F5D9A0;
+  --pu:#6B2D8B;--pul:#F3E8F9;--bl:#1A4A7A;--bll:#E5EEF8;
+  --teal:#0F6E56;--teal-l:#E1F5EE;--teal-m:#1D9E75;
+  --r:10px;--rs:6px;
+  --sh:0 1px 4px rgba(0,0,0,.06),0 4px 18px rgba(0,0,0,.05);
+  --aa:#5A8A2E;--ag:rgba(90,138,46,.1);
+}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scFlash{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes ripple{0%{transform:translate(-50%,-50%) scale(1);opacity:.7}100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+@keyframes hBounce{0%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.9)}100%{transform:scale(1.1)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+.wrap{max-width:960px;margin:0 auto;padding:2rem 1.5rem 5rem}
+
+/* ── Toggle ── */
+.tog-wrap{display:flex;justify-content:center;margin-bottom:2rem;animation:fadeUp .4s ease both}
+.tog-pill{display:inline-flex;background:var(--sur);border:1px solid var(--bd);border-radius:99px;padding:4px;gap:2px;box-shadow:var(--sh)}
+.tm{padding:8px 20px;border-radius:99px;border:none;font-family:'Hind Siliguri',sans-serif;font-size:14px;font-weight:500;color:var(--mu);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tm.an{background:var(--gn);color:#fff}
+.tm.ar{background:var(--go);color:#fff}
+.tm.ah{background:var(--bl);color:#fff}
+.tm.as{background:var(--teal);color:#fff}
+
+/* ── Header ── */
+.hd{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:1.5rem;border-bottom:1.5px solid var(--bd);margin-bottom:2rem;transition:border-color .3s;animation:fadeUp .45s ease both}
+.hd.ram{border-color:var(--gob)}.hd.hist{border-color:var(--bl)}.hd.syl{border-color:var(--teal-m)}
+.htitle{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;letter-spacing:-.5px;line-height:1.1}
+.hsub{display:block;font-family:'Hind Siliguri',sans-serif;font-size:13px;color:var(--mu);margin-bottom:4px}
+.datelbl{font-size:14px;font-weight:500;text-align:right}
+.clk{font-size:28px;font-weight:300;letter-spacing:-1px;font-variant-numeric:tabular-nums;text-align:right;transition:color .3s}
+.clk .ap{font-size:12px;font-weight:600;margin-left:3px;vertical-align:super}
+.clk.cn{color:var(--gn)}.clk.cr{color:var(--go)}.clk.ch{color:var(--bl)}.clk.cs{color:var(--teal)}
+
+/* ── Score ── */
+.sc-wrap{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.5rem;display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;box-shadow:var(--sh);transition:border-color .3s;animation:fadeUp .5s ease both}
+.sc-wrap.ram{border-color:var(--gob)}
+.sc-circle{width:76px;height:76px;flex-shrink:0;position:relative}
+.sc-circle svg{transform:rotate(-90deg)}
+.sc-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;transition:color .3s}
+.sc-num.cn{color:var(--gn)}.sc-num.cr{color:var(--go)}
+.sc-num.flash{animation:scFlash .5s cubic-bezier(.34,1.56,.64,1)}
+.sc-info{min-width:140px}.sc-info h3{font-size:15px;font-weight:500;margin-bottom:3px}.sc-info p{font-size:13px;color:var(--mu)}
+.sc-bar-wrap{flex:1}
+.sc-bar-tr{height:10px;background:var(--sur2);border-radius:99px;overflow:hidden}
+.sc-bar-fi{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+.sc-bar-fi.cn{background:linear-gradient(90deg,var(--gnm),var(--gn))}
+.sc-bar-fi.cr{background:linear-gradient(90deg,#E09A30,var(--go))}
+.sc-bar-lb{display:flex;justify-content:space-between;font-size:12px;color:var(--fa);margin-top:4px}
+.sc-pct{font-weight:600;color:var(--mu)!important}
+
+/* ── Grid & Card ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.fc{grid-column:1/-1}
+.card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:1.25rem 1.5rem;box-shadow:var(--sh);animation:fadeUp .4s ease both}
+.card.rc{border-color:#EDD9A3}
+.clabel{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--fa);margin-bottom:1rem;display:flex;align-items:center;gap:6px}
+.clabel::after{content:'';flex:1;height:1px;background:var(--bd)}
+
+/* Mood */
+.mood-row{display:flex;gap:7px}
+.mbtn{flex:1;padding:9px 4px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--sur);cursor:pointer;font-size:21px;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mbtn .mw{font-size:10px;color:var(--fa)}
+.mbtn:hover{border-color:var(--bd2);background:var(--sur2)}
+.mbtn.mn{border-color:var(--gnm);background:var(--gnl)}
+.mbtn.mr{border-color:var(--go);background:var(--gol)}
+
+/* Inputs */
+input[type=text],input[type=number],textarea{width:100%;border:1px solid var(--bd);border-radius:var(--rs);padding:8px 12px;font-family:'Hind Siliguri',sans-serif;font-size:14px;color:var(--tx);background:var(--sur);resize:none;outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:var(--aa);box-shadow:0 0 0 3px var(--ag)}
+input::placeholder,textarea::placeholder{color:var(--fa)}
+
+/* Goals */
+.grow{display:grid;grid-template-columns:32px 1fr;gap:6px 10px;align-items:center;margin-bottom:8px}
+.grow:last-child{margin-bottom:0}
+.gnum{width:32px;height:32px;border-radius:50%;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gnum.gn{background:var(--gnl);color:var(--gn)}.gnum.gr{background:var(--gol);color:var(--god)}
+
+/* Tasks */
+.titem{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--bd);border-radius:var(--rs);margin-bottom:6px;background:var(--sur);transition:all .2s;overflow:hidden;position:relative}
+.titem:hover{border-color:var(--bd2)}
+.titem.done{opacity:.42}.titem.done .ttxt{text-decoration:line-through}
+.titem.fn{border-color:var(--gnm);background:var(--gnl)}.titem.fr{border-color:var(--go);background:var(--gol)}
+.cbwrap{position:relative;width:20px;height:20px;flex-shrink:0}
+.tcb{width:18px;height:18px;cursor:pointer;position:absolute;top:0;left:0}
+.tcb.n{accent-color:var(--gn)}.tcb.r{accent-color:var(--go)}
+.rip{position:absolute;top:50%;left:50%;width:18px;height:18px;border-radius:50%;pointer-events:none;opacity:0}
+.rip.rn{background:var(--gnl)}.rip.rr{background:var(--gol)}
+.rip.go2{animation:ripple .5s ease forwards}
+.ttxt{border:none;background:transparent;font-family:'Hind Siliguri',sans-serif;font-size:14px;color:var(--tx);width:100%;outline:none}
+.ttxt::placeholder{color:var(--fa)}
+.ppill{font-size:11px;padding:2px 10px;border-radius:99px;cursor:pointer;font-weight:500;white-space:nowrap;border:1px solid transparent;user-select:none}
+.ph{background:#FBE9E9;color:#9B2B2B;border-color:#F0BFBF}
+.pm{background:#FDF3E0;color:#92580A;border-color:#F5D9A0}
+.pl{background:#E8F0DF;color:#2D5016;border-color:#C5DAA8}
+.add-btn{display:flex;align-items:center;gap:6px;background:none;border:1px dashed var(--bd2);border-radius:var(--rs);padding:8px 12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;color:var(--mu);cursor:pointer;width:100%;margin-top:4px;transition:all .15s}
+.add-btn:hover{color:var(--tx);background:var(--sur2)}
+
+/* Habits */
+.hrow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)}
+.hrow:last-child{border-bottom:none}
+.hname{font-size:14px;display:flex;align-items:center;gap:8px}
+.htog{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bd2);background:var(--sur);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;user-select:none;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.htog:hover{transform:scale(1.1)}
+.htog.dn{background:var(--gn);border-color:var(--gn);color:#fff;transform:scale(1.12)}
+.htog.dr{background:var(--go);border-color:var(--go);color:#fff;transform:scale(1.12)}
+.htog.dp{background:var(--pu);border-color:var(--pu);color:#fff;transform:scale(1.12)}
+.htog.hb{animation:hBounce .4s cubic-bezier(.34,1.56,.64,1)}
+.nprow{background:linear-gradient(90deg,var(--pul),transparent);border-radius:var(--rs);padding:8px 8px;margin:4px -8px 0}
+
+/* Water */
+.wcups{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.wcup{width:36px;height:44px;border-radius:0 0 10px 10px;border:1.5px solid #85B7EB;background:var(--sur);cursor:pointer;position:relative;overflow:hidden;transition:all .15s}
+.wcup:hover{transform:translateY(-3px)}
+.wcup::before{content:'';position:absolute;bottom:0;left:0;right:0;height:0%;background:#B5D4F4;transition:height .35s cubic-bezier(.34,1.56,.64,1)}
+.wcup.wf::before{height:72%}.wcup.wf{border-color:#378ADD}
+.winfo{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.mprog{height:4px;background:var(--sur2);border-radius:99px;overflow:hidden;margin-top:8px}
+.mpfill{height:100%;border-radius:99px;transition:width .4s ease}
+.mpfill.n{background:#378ADD}.mpfill.r{background:var(--go)}
+.wnotes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.wnbox{background:var(--sur2);border-radius:var(--rs);padding:6px 10px;border:1px solid var(--bd)}
+.wnbox .wlbl{font-size:10px;color:var(--fa);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.wnbox input{padding:4px 0;border:none;background:transparent;font-size:13px}
+
+/* Subject Tracker */
+.sub-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.sub-cnt{font-size:13px;font-weight:600;padding:4px 14px;border-radius:99px}
+.sub-cnt.n{background:var(--gnl);color:var(--gn)}.sub-cnt.r{background:var(--gol);color:var(--god)}
+.sptrack{height:7px;background:var(--sur2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.spfill{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.spfill.n{background:linear-gradient(90deg,var(--gnm),var(--gn))}.spfill.r{background:linear-gradient(90deg,#E09A30,var(--go))}
+.sub-add-form{background:var(--sur2);border:1px solid var(--bd);border-radius:var(--rs);padding:14px;margin-bottom:16px}
+.sub-add-form .form-title{font-size:12px;font-weight:500;color:var(--mu);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+.sub-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.sub-fields label{display:block;font-size:11px;color:var(--fa);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.sub-fields input{font-size:13px;padding:7px 10px}
+.btn-add-sub{padding:7px 18px;border:none;border-radius:var(--rs);font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:500;cursor:pointer;color:#fff;transition:all .15s;white-space:nowrap}
+.btn-add-sub.n{background:var(--gn)}.btn-add-sub.n:hover{background:var(--gnm)}
+.btn-add-sub.r{background:var(--go)}.btn-add-sub.r:hover{background:#A86515}
+.s-item{border:1px solid var(--bd);border-radius:var(--rs);margin-bottom:8px;background:var(--sur);overflow:hidden;transition:all .2s}
+.s-item:hover{border-color:var(--bd2)}
+.s-item.sdn{border-color:var(--gnm);background:var(--gnl)}.s-item.sdr{border-color:var(--go);background:var(--gol)}
+.s-header{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer}
+.s-num{width:26px;height:26px;border-radius:50%;background:var(--sur2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.s-item.sdn .s-num{background:var(--gn);color:#fff}.s-item.sdr .s-num{background:var(--go);color:#fff}
+.s-name{font-size:14px;font-weight:500;flex:1;color:var(--tx)}
+.s-meta{font-size:11px;color:var(--mu);display:flex;gap:6px}
+.s-badge{background:var(--sur2);border-radius:99px;padding:2px 8px;font-size:11px}
+.s-check{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--bd2);background:var(--sur);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;flex-shrink:0;transition:all .2s}
+.s-item.sdn .s-check{background:var(--gn);border-color:var(--gn);color:#fff}
+.s-item.sdr .s-check{background:var(--go);border-color:var(--go);color:#fff}
+.s-body{border-top:1px solid var(--bd);padding:12px 14px;display:none}
+.s-body.open{display:block;animation:slideIn .2s ease}
+.s-body-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:8px}
+.s-body-grid label{font-size:11px;color:var(--fa);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.s-body-grid input{font-size:13px;padding:6px 10px}
+.s-del{display:flex;justify-content:flex-end;margin-top:8px}
+.s-del button{font-size:12px;color:var(--fa);background:none;border:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:all .15s}
+.s-del button:hover{color:#9B2B2B;background:#FBE9E9}
+.sub-empty{text-align:center;padding:2rem;color:var(--fa);font-size:14px}
+
+/* Monthly Plan */
+.mplan-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.mplan-month{font-size:18px;font-weight:500;color:var(--tx);font-family:'Playfair Display',serif}
+.mplan-badge{font-size:11px;padding:3px 12px;border-radius:99px;font-weight:500}
+.mplan-badge.n{background:var(--gnl);color:var(--gn)}.mplan-badge.r{background:var(--gol);color:var(--god)}
+.mplan-blocks{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.mplan-row{display:flex;align-items:center;gap:8px}
+.mplan-time{width:96px;flex-shrink:0;font-size:13px;padding:8px 10px;text-align:center;font-variant-numeric:tabular-nums}
+.mplan-act{flex:1;font-size:14px;padding:8px 12px}
+.mplan-del{width:28px;height:28px;border-radius:50%;border:none;background:none;cursor:pointer;color:var(--fa);font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mplan-del:hover{color:#9B2B2B;background:#FBE9E9;border-radius:50%}
+.mplan-add{display:flex;align-items:center;gap:6px;background:none;border:1px dashed var(--bd2);border-radius:var(--rs);padding:9px 14px;font-family:'Hind Siliguri',sans-serif;font-size:13px;color:var(--mu);cursor:pointer;width:100%;transition:all .15s}
+.mplan-add:hover{color:var(--tx);background:var(--sur2)}
+.mplan-divider{height:1px;background:var(--bd);margin:10px 0}
+.mplan-section-lbl{font-size:11px;font-weight:500;color:var(--fa);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.mplan-reset-btn{font-size:12px;color:var(--fa);background:none;border:1px solid var(--bd2);border-radius:var(--rs);padding:5px 14px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;transition:all .15s}
+.mplan-reset-btn:hover{color:#9B2B2B;border-color:#F0BFBF;background:#FBE9E9}
+
+/* Reflection */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ritem label{font-size:12px;color:var(--mu);display:block;margin-bottom:4px;font-weight:500}
+
+/* Ramadan */
+.rbanner{background:linear-gradient(135deg,#FDF3E0,#FFF8EC);border:1px solid var(--gob);border-radius:var(--r);padding:12px 16px;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--god);animation:fadeUp .4s ease both}
+.ibox{font-size:12px;color:var(--mu);background:var(--gol);border-radius:var(--rs);padding:6px 10px;margin-bottom:10px;border-left:3px solid var(--go);line-height:1.5}
+
+/* ══ HISTORY TAB ══ */
+.hist-wrap{animation:fadeUp .4s ease both}
+.hist-filters{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.hfilt{padding:7px 18px;border-radius:99px;border:1px solid var(--bd);background:var(--sur);font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:500;color:var(--mu);cursor:pointer;transition:all .15s}
+.hfilt:hover{border-color:var(--bd2);background:var(--sur2)}
+.hfilt.hfa{background:var(--bl);color:#fff;border-color:var(--bl)}
+.hist-section-title{font-size:14px;font-weight:500;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hist-section-title::after{content:'';flex:1;height:1px;background:var(--bd)}
+.hist-empty{text-align:center;padding:3rem 2rem;color:var(--fa)}
+.hist-empty .he-icon{font-size:48px;margin-bottom:12px}
+.hist-empty p{font-size:14px;line-height:1.7}
+
+/* Day History Card */
+.hday-card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:var(--sh);transition:all .2s}
+.hday-card:hover{border-color:var(--bd2);transform:translateY(-1px)}
+.hday-header{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer}
+.hday-date{min-width:100px}
+.hday-date .hd-day{font-size:13px;color:var(--mu)}
+.hday-date .hd-full{font-size:15px;font-weight:500;color:var(--tx)}
+.hday-score-circle{width:52px;height:52px;flex-shrink:0;position:relative}
+.hday-score-circle svg{transform:rotate(-90deg)}
+.hday-score-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.hday-stats{display:flex;gap:12px;flex:1;flex-wrap:wrap}
+.hstat{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.hstat-val{font-size:15px;font-weight:600;color:var(--tx)}
+.hstat-lbl{font-size:10px;color:var(--fa);text-align:center;line-height:1.2;margin-top:1px}
+.hday-mood{font-size:22px;flex-shrink:0}
+.hday-chevron{color:var(--fa);font-size:16px;flex-shrink:0;transition:transform .2s}
+.hday-card.open .hday-chevron{transform:rotate(180deg)}
+.hday-body{border-top:1px solid var(--bd);padding:16px 18px;display:none;background:var(--sur2)}
+.hday-card.open .hday-body{display:block;animation:slideIn .2s ease}
+.hday-body-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hdb-section{background:var(--sur);border-radius:var(--rs);padding:12px 14px;border:1px solid var(--bd)}
+.hdb-title{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--fa);margin-bottom:8px}
+.hdb-item{font-size:13px;color:var(--tx);padding:3px 0;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--bd)}
+.hdb-item:last-child{border-bottom:none}
+.hdb-item .hdi-check{color:var(--gn);font-size:14px}
+.hdb-item .hdi-cross{color:var(--fa);font-size:14px}
+.hdb-item.np-done .hdi-check{color:var(--pu)}
+.hdb-empty{font-size:12px;color:var(--fa);text-align:center;padding:8px 0}
+
+/* Month History */
+.hmonth-card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:var(--sh)}
+.hmonth-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer}
+.hmonth-header:hover{background:var(--sur2)}
+.hmonth-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--tx)}
+.hmonth-meta{font-size:12px;color:var(--mu)}
+.hmonth-body{border-top:1px solid var(--bd);padding:16px 18px;display:none;background:var(--sur2)}
+.hmonth-card.open .hmonth-body{display:block;animation:slideIn .2s ease}
+.hmonth-block-row{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.hmonth-block-row:last-child{border-bottom:none}
+.hmonth-time{font-weight:500;color:var(--tx);min-width:80px;flex-shrink:0}
+.hmonth-act{color:var(--mu)}
+
+/* Score color bands */
+.score-s1{color:#9B2B2B}.score-s2{color:#92580A}.score-s3{color:var(--gnm)}.score-s4{color:var(--gn)}
+.arc-s1{stroke:#F09595}.arc-s2{stroke:#FAC775}.arc-s3{stroke:var(--gnm)}.arc-s4{stroke:var(--gn)}
+
+/* Actions */
+.actions{display:flex;gap:10px;margin-top:2rem;justify-content:center}
+.btn{padding:10px 24px;border-radius:var(--rs);font-family:'Hind Siliguri',sans-serif;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.btn-n{background:var(--gn);color:#fff;border-color:var(--gn)}.btn-n:hover{background:var(--gnm)}
+.btn-rr{background:var(--go);color:#fff;border-color:var(--go)}.btn-rr:hover{background:#A86515}
+.btn-o{background:var(--sur);color:var(--mu);border-color:var(--bd2)}.btn-o:hover{background:var(--sur2);color:var(--tx)}
+
+.hidden{display:none!important}
+.card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.08s}
+.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.16s}
+.card:nth-child(5){animation-delay:.20s}.card:nth-child(6){animation-delay:.24s}
+.card:nth-child(7){animation-delay:.28s}.card:nth-child(8){animation-delay:.32s}
+.card:nth-child(9){animation-delay:.36s}
+
+/* ══ SYLLABUS TAB ══ */
+.syl-wrap{animation:fadeUp .4s ease both}
+.syl-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.5rem}
+.syl-stat{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);text-align:center}
+.syl-stat-val{font-size:26px;font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums}
+.syl-stat-lbl{font-size:11px;color:var(--fa);margin-top:2px;text-transform:uppercase;letter-spacing:.07em}
+.syl-master-bar{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:16px 20px;margin-bottom:1.5rem;box-shadow:var(--sh)}
+.syl-master-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.syl-master-title{font-size:15px;font-weight:500}
+.syl-master-pct{font-size:22px;font-weight:600;color:var(--teal)}
+.syl-bar-track{height:14px;background:var(--sur2);border-radius:99px;overflow:hidden}
+.syl-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal-m),var(--teal));transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+.syl-deadline-row{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+.syl-deadline-info{font-size:13px;color:var(--mu)}
+.syl-deadline-info strong{color:var(--tx)}
+.syl-deadline-warn{font-size:12px;padding:3px 12px;border-radius:99px;font-weight:500}
+.syl-deadline-warn.ok{background:var(--teal-l);color:var(--teal)}
+.syl-deadline-warn.mid{background:#FDF3E0;color:#92580A}
+.syl-deadline-warn.late{background:#FBE9E9;color:#9B2B2B}
+/* Add syllabus form */
+.syl-add-wrap{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px;margin-bottom:1.5rem;box-shadow:var(--sh)}
+.syl-add-title{font-size:13px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.syl-form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.syl-form-grid label{display:block;font-size:10px;color:var(--fa);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.syl-form-grid input{font-size:13px;padding:8px 10px}
+.syl-form-bottom{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.syl-form-bottom label{display:block;font-size:10px;color:var(--fa);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.syl-form-bottom input{font-size:13px;padding:8px 10px}
+.btn-add-syl{padding:9px 20px;border:none;border-radius:var(--rs);font-family:'Hind Siliguri',sans-serif;font-size:13px;font-weight:500;cursor:pointer;color:#fff;background:var(--teal);transition:all .15s;white-space:nowrap;height:38px}
+.btn-add-syl:hover{background:var(--teal-m)}
+/* Syllabus subject cards */
+.syl-subjects{display:flex;flex-direction:column;gap:10px}
+.syl-subj{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:all .2s}
+.syl-subj:hover{border-color:var(--bd2)}
+.syl-subj.all-done{border-color:var(--teal-m);background:linear-gradient(135deg,var(--teal-l),var(--sur))}
+.syl-subj-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer}
+.syl-subj-left{flex:1;min-width:0}
+.syl-subj-name{font-size:15px;font-weight:500;color:var(--tx);margin-bottom:3px}
+.syl-subj-meta{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.syl-subj-tag{background:var(--sur2);border-radius:99px;padding:2px 9px;font-size:11px}
+.syl-subj-tag.deadline-ok{background:var(--teal-l);color:var(--teal)}
+.syl-subj-tag.deadline-mid{background:#FDF3E0;color:#92580A}
+.syl-subj-tag.deadline-late{background:#FBE9E9;color:#9B2B2B}
+.syl-subj-pbar{flex-shrink:0;width:120px}
+.syl-subj-pbar-track{height:6px;background:var(--sur2);border-radius:99px;overflow:hidden;margin-bottom:3px}
+.syl-subj-pbar-fill{height:100%;border-radius:99px;background:var(--teal-m);transition:width .4s ease}
+.syl-subj-pbar-num{font-size:11px;color:var(--mu);text-align:right}
+.syl-subj-check{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bd2);background:var(--sur);display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;flex-shrink:0;cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.syl-subj-check.done{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.1)}
+.syl-subj-check:hover{transform:scale(1.08)}
+.syl-subj-chevron{color:var(--fa);font-size:13px;flex-shrink:0;transition:transform .2s}
+.syl-subj.open .syl-subj-chevron{transform:rotate(180deg)}
+.syl-subj-body{border-top:1px solid var(--bd);padding:14px 18px;display:none;background:var(--sur2)}
+.syl-subj.open .syl-subj-body{display:block;animation:slideIn .2s ease}
+/* Topics inside body */
+.syl-topics-title{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--fa);margin-bottom:10px}
+.syl-topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-bottom:12px}
+.syl-topic-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--sur);border:1px solid var(--bd);border-radius:var(--rs);cursor:pointer;transition:all .15s;font-size:13px}
+.syl-topic-item:hover{border-color:var(--bd2);background:var(--sur2)}
+.syl-topic-item.tdone{background:var(--teal-l);border-color:var(--teal-m);color:var(--teal)}
+.syl-topic-item.tdone .syl-tcheck{background:var(--teal);border-color:var(--teal);color:#fff}
+.syl-tcheck{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--bd2);background:var(--sur);display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;flex-shrink:0;transition:all .2s}
+.syl-topic-name{flex:1;line-height:1.3}
+/* Add topic inline */
+.syl-add-topic{display:flex;gap:6px;margin-top:4px}
+.syl-add-topic input{flex:1;font-size:13px;padding:7px 10px}
+.syl-add-topic button{padding:7px 14px;border:1px solid var(--bd2);border-radius:var(--rs);background:var(--teal-l);font-family:'Hind Siliguri',sans-serif;font-size:13px;color:var(--teal);cursor:pointer;white-space:nowrap;transition:all .15s;border-color:var(--teal-m)}
+.syl-add-topic button:hover{background:var(--teal);color:#fff}
+.syl-subj-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)}
+.syl-subj-edit{display:flex;gap:6px}
+.syl-subj-edit input{font-size:12px;padding:5px 8px;width:110px}
+.syl-del-btn{font-size:12px;color:var(--fa);background:none;border:none;cursor:pointer;padding:5px 10px;border-radius:4px;transition:all .15s}
+.syl-del-btn:hover{color:#9B2B2B;background:#FBE9E9}
+.syl-empty{text-align:center;padding:3rem 2rem;color:var(--fa);background:var(--sur);border:1px solid var(--bd);border-radius:var(--r)}
+.syl-empty .se-icon{font-size:48px;margin-bottom:12px}
+/* Deadline date input */
+input[type=date]{font-family:'Hind Siliguri',sans-serif;font-size:13px;padding:8px 10px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--sur);color:var(--tx);outline:none;transition:border-color .15s}
+input[type=date]:focus{border-color:var(--teal-m);box-shadow:0 0 0 3px rgba(29,158,117,.1)}
+  .grid,.rgrid,.sub-fields,.s-body-grid,.hday-body-grid{grid-template-columns:1fr}
+  .fc{grid-column:1}.htitle{font-size:24px}
+  .sc-wrap{flex-wrap:wrap}.tm{padding:8px 12px;font-size:13px}
+  .hday-stats{gap:8px}.hstat{min-width:40px}
+  .syl-overview{grid-template-columns:1fr 1fr}
+  .syl-form-grid{grid-template-columns:1fr 1fr}
+  .syl-form-bottom{grid-template-columns:1fr}
+  .syl-topics-grid{grid-template-columns:1fr}
+}
+@media print{body{background:#fff}.actions,.tog-wrap{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Toggle -->
+<div class="tog-wrap">
+  <div class="tog-pill">
+    <button class="tm an" id="btnN" onclick="setMode('n')">☀️ সাধারণ</button>
+    <button class="tm"    id="btnR" onclick="setMode('r')">🌙 রমাদান</button>
+    <button class="tm"    id="btnH" onclick="setMode('h')">📖 ইতিহাস</button>
+    <button class="tm"    id="btnS" onclick="setMode('s')">📋 সিলেবাস</button>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="hd" id="hdr">
+  <div><div class="htitle"><span class="hsub" id="hsub">দৈনিক পরিকল্পনা</span>আজকের শিট</div></div>
+  <div>
+    <div class="datelbl" id="dlbl"></div>
+    <div class="clk cn" id="clk"><span id="clkT">১২:০০</span><span class="ap" id="clkAP">AM</span></div>
+  </div>
+</header>
+
+<!-- Ramadan Banner -->
+<div class="rbanner hidden" id="rBanner">
+  <span style="font-size:24px">🌙</span>
+  <div><strong>রমাদান মোবারক!</strong> — রোজার সময় সুচিন্তিত পরিকল্পনা আরও উৎপাদনশীল করে তুলবে।</div>
+</div>
+
+<!-- Score -->
+<div class="sc-wrap" id="scWrap">
+  <div class="sc-circle">
+    <svg width="76" height="76" viewBox="0 0 76 76">
+      <circle id="scBg" cx="38" cy="38" r="32" fill="none" stroke="#E8F0DF" stroke-width="7"/>
+      <circle id="scArc" cx="38" cy="38" r="32" fill="none" stroke="#2D5016" stroke-width="7"
+        stroke-dasharray="201.1" stroke-dashoffset="201.1" stroke-linecap="round"
+        style="transition:stroke-dashoffset .6s cubic-bezier(.34,1.56,.64,1),stroke .3s"/>
+    </svg>
+    <div class="sc-num cn" id="scNum">০%</div>
+  </div>
+  <div class="sc-info"><h3>দিনের অগ্রগতি</h3><p id="scMsg">এখনো শুরু হয়নি!</p></div>
+  <div class="sc-bar-wrap">
+    <div class="sc-bar-tr"><div class="sc-bar-fi cn" id="scBar" style="width:0%"></div></div>
+    <div class="sc-bar-lb"><span>০%</span><span class="sc-pct" id="scPct">০%</span><span>১০০%</span></div>
+  </div>
+</div>
+
+<!-- ══ NORMAL MODE ══ -->
+<div id="modeN">
+<div class="grid">
+
+<div class="card">
+  <div class="clabel">মেজাজ ট্র্যাকার</div>
+  <div class="mood-row" id="nmood">
+    <button class="mbtn" onclick="setMood(this,'n')">😴<span class="mw">ক্লান্ত</span></button>
+    <button class="mbtn" onclick="setMood(this,'n')">😕<span class="mw">বিষণ্ন</span></button>
+    <button class="mbtn" onclick="setMood(this,'n')">😐<span class="mw">ঠিকঠাক</span></button>
+    <button class="mbtn" onclick="setMood(this,'n')">🙂<span class="mw">ভালো</span></button>
+    <button class="mbtn" onclick="setMood(this,'n')">😄<span class="mw">দারুণ</span></button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="clabel">শক্তির মাত্রা</div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+    <span style="font-size:13px;color:var(--mu)">কম</span>
+    <input type="range" min="1" max="10" value="5" style="flex:1;accent-color:var(--gnm)" oninput="upE(this.value,'nEL')">
+    <span style="font-size:13px;color:var(--mu)">বেশি</span>
+  </div>
+  <div style="text-align:center;font-size:15px;font-weight:500;color:var(--gn)" id="nEL">৫/১০ — মাঝারি</div>
+</div>
+
+<div class="card fc">
+  <div class="clabel">আজকের ৩টি প্রধান লক্ষ্য</div>
+  <div class="grow"><div class="gnum gn">১</div><input type="text" placeholder="সবচেয়ে গুরুত্বপূর্ণ লক্ষ্য..."></div>
+  <div class="grow"><div class="gnum gn">২</div><input type="text" placeholder="দ্বিতীয় লক্ষ্য..."></div>
+  <div class="grow"><div class="gnum gn">৩</div><input type="text" placeholder="তৃতীয় লক্ষ্য..."></div>
+</div>
+
+<div class="card fc">
+  <div class="clabel">কাজের তালিকা</div>
+  <div id="nTasks">
+    <div class="titem"><div class="cbwrap"><input type="checkbox" class="tcb n" onchange="togTask(this,'n')"><div class="rip rn"></div></div><input type="text" class="ttxt" placeholder="কাজ লিখুন..."><span class="ppill ph" onclick="cycPri(this)">জরুরি</span></div>
+    <div class="titem"><div class="cbwrap"><input type="checkbox" class="tcb n" onchange="togTask(this,'n')"><div class="rip rn"></div></div><input type="text" class="ttxt" placeholder="কাজ লিখুন..."><span class="ppill pm" onclick="cycPri(this)">মাঝারি</span></div>
+    <div class="titem"><div class="cbwrap"><input type="checkbox" class="tcb n" onchange="togTask(this,'n')"><div class="rip rn"></div></div><input type="text" class="ttxt" placeholder="কাজ লিখুন..."><span class="ppill pl" onclick="cycPri(this)">সাধারণ</span></div>
+  </div>
+  <button class="add-btn" onclick="addTask('nTasks','n')">+ নতুন কাজ যোগ করুন</button>
+</div>
+
+<div class="card">
+  <div class="clabel">দৈনিক অভ্যাস</div>
+  <div class="hrow"><div class="hname"><span>🏃</span> সকালে ব্যায়াম</div><div class="htog" onclick="togH(this,'n')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>🧘</span> ধ্যান / মেডিটেশন</div><div class="htog" onclick="togH(this,'n')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>📖</span> বই পড়া</div><div class="htog" onclick="togH(this,'n')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>🥗</span> স্বাস্থ্যকর খাবার</div><div class="htog" onclick="togH(this,'n')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>😴</span> পর্যাপ্ত ঘুম</div><div class="htog" onclick="togH(this,'n')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>📵</span> স্ক্রিন বিরতি</div><div class="htog" onclick="togH(this,'n')">✓</div></div>
+  <div class="hrow nprow"><div class="hname" style="font-weight:600"><span>🚫</span> No Porn <span style="font-size:11px;color:var(--pu);background:var(--pul);padding:1px 8px;border-radius:99px;margin-left:4px">আজ clean থাকুন</span></div><div class="htog" onclick="togNP(this,'n')">✓</div></div>
+</div>
+
+<div class="card">
+  <div class="clabel">পানি পান ট্র্যাকার</div>
+  <div class="wcups" id="nW"></div>
+  <div class="winfo"><span id="nWL">০/৮ গ্লাস</span><span style="color:var(--bl);font-weight:500" id="nWP">০%</span></div>
+  <div class="mprog"><div class="mpfill n" id="nWB" style="width:0%"></div></div>
+</div>
+
+<div class="card fc">
+  <div class="clabel">📚 বিষয় ট্র্যাকার — চেক দিলে প্রগ্রেস বাড়বে ↑</div>
+  <div class="sub-top">
+    <div><div style="font-size:12px;color:var(--mu);margin-bottom:3px">সম্পন্ন বিষয়</div><div class="sub-cnt n" id="nSC">০ / ০</div></div>
+    <div style="font-size:12px;color:var(--mu);text-align:right">বিষয় → অধ্যায় সংখ্যা → টপিক নাম</div>
+  </div>
+  <div class="sptrack"><div class="spfill n" id="nSB" style="width:0%"></div></div>
+  <div class="sub-add-form">
+    <div class="form-title">নতুন বিষয় যোগ করুন</div>
+    <div class="sub-fields">
+      <div><label>বিষয়ের নাম</label><input type="text" id="nSName" placeholder="যেমন: পদার্থবিজ্ঞান"></div>
+      <div><label>অধ্যায় সংখ্যা</label><input type="number" id="nSCh" placeholder="যেমন: ৫" min="1" max="99"></div>
+      <div><label>টপিক সংখ্যা</label><input type="number" id="nSTop" placeholder="যেমন: ১২" min="1" max="999"></div>
+    </div>
+    <div style="margin-bottom:8px">
+      <label style="font-size:11px;color:var(--fa);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px">টপিক নাম (কমা দিয়ে আলাদা — ঐচ্ছিক)</label>
+      <input type="text" id="nSTopics" placeholder="গতি, বল, চাপ, তরঙ্গ...">
+    </div>
+    <button class="btn-add-sub n" onclick="addSub('n')">+ বিষয় যোগ করুন</button>
+  </div>
+  <div id="nSList"><div class="sub-empty">এখনো কোনো বিষয় যোগ করা হয়নি।</div></div>
+</div>
+
+<div class="card fc">
+  <div class="clabel">📅 মাসিক সময় পরিকল্পনা — মাস শেষে অটো রিসেট</div>
+  <div class="mplan-header">
+    <div><div class="mplan-month" id="nMPMonth"></div><div style="font-size:12px;color:var(--mu);margin-top:2px" id="nMPInfo"></div></div>
+    <div class="mplan-badge n">এই মাসের প্ল্যান</div>
+  </div>
+  <div style="background:var(--sur2);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--mu);line-height:1.7">
+    📌 মাসের শুরুতে বা যেকোনো দিন প্ল্যান লিখুন।&nbsp;&nbsp;🔄 <strong style="color:var(--tx)">মাস শেষ হলে স্বয়ংক্রিয়ভাবে রিসেট হয় এবং ইতিহাসে সংরক্ষিত হয়।</strong>
+  </div>
+  <div class="mplan-section-lbl">দৈনিক সময়সূচি (সময় — কাজ)</div>
+  <div class="mplan-blocks" id="nMPBlocks"></div>
+  <button class="mplan-add" onclick="addMPBlock('n')">+ সময় ব্লক যোগ করুন</button>
+  <div class="mplan-divider"></div>
+  <div class="mplan-section-lbl">মাসের লক্ষ্য ও নোট</div>
+  <textarea id="nMPNote" rows="4" placeholder="এই মাসে কী কী অর্জন করতে চান? পরীক্ষার তারিখ, গুরুত্বপূর্ণ ইভেন্ট..." oninput="saveMPNote('n')"></textarea>
+  <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="mplan-reset-btn" onclick="manualResetMP('n')">🔄 এই মাসের প্ল্যান রিসেট করুন</button></div>
+</div>
+
+<div class="card fc">
+  <div class="clabel">কৃতজ্ঞতা ও প্রতিফলন</div>
+  <div class="rgrid">
+    <div class="ritem"><label>আজ কিসের জন্য কৃতজ্ঞ? (৩টি)</label><textarea rows="4" placeholder="১. &#10;২. &#10;৩."></textarea></div>
+    <div class="ritem"><label>আজ কী শিখলাম?</label><textarea rows="4" placeholder="আজকের অভিজ্ঞতা থেকে..."></textarea></div>
+    <div class="ritem"><label>কাল কী আরও ভালো করব?</label><textarea rows="3" placeholder="উন্নতির সুযোগ..."></textarea></div>
+    <div class="ritem"><label>আজকের একটি বিশেষ মুহূর্ত</label><textarea rows="3" placeholder="আজকের সেরা অভিজ্ঞতা..."></textarea></div>
+  </div>
+</div>
+
+</div>
+</div><!-- /modeN -->
+
+<!-- ══ RAMADAN MODE ══ -->
+<div id="modeR" class="hidden">
+<div class="grid">
+
+<div class="card rc">
+  <div class="clabel">মেজাজ ট্র্যাকার</div>
+  <div class="mood-row" id="rmood">
+    <button class="mbtn" onclick="setMood(this,'r')">😴<span class="mw">ক্লান্ত</span></button>
+    <button class="mbtn" onclick="setMood(this,'r')">😕<span class="mw">বিষণ্ন</span></button>
+    <button class="mbtn" onclick="setMood(this,'r')">😐<span class="mw">ঠিকঠাক</span></button>
+    <button class="mbtn" onclick="setMood(this,'r')">🙂<span class="mw">ভালো</span></button>
+    <button class="mbtn" onclick="setMood(this,'r')">😄<span class="mw">দারুণ</span></button>
+  </div>
+</div>
+
+<div class="card rc">
+  <div class="clabel">রোজার অবস্থা ও শক্তি</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="radio" name="roza" style="accent-color:var(--go)" checked> রোজা রেখেছি ✅</label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="radio" name="roza" style="accent-color:var(--go)"> অসুস্থতায় ছাড় 🤒</label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="radio" name="roza" style="accent-color:var(--go)"> সফরে ছাড় 🚗</label>
+  </div>
+  <div style="font-size:11px;color:var(--fa);margin-bottom:4px">শক্তির মাত্রা</div>
+  <input type="range" min="1" max="10" value="5" style="width:100%;accent-color:var(--go)" oninput="upE(this.value,'rEL')">
+  <div style="text-align:center;font-size:13px;font-weight:500;color:var(--go);margin-top:4px" id="rEL">৫/১০ — মাঝারি</div>
+</div>
+
+<div class="card rc fc">
+  <div class="clabel">আজকের ৩টি প্রধান লক্ষ্য</div>
+  <div class="grow"><div class="gnum gr">১</div><input type="text" placeholder="সবচেয়ে গুরুত্বপূর্ণ লক্ষ্য..."></div>
+  <div class="grow"><div class="gnum gr">২</div><input type="text" placeholder="দ্বিতীয় লক্ষ্য..."></div>
+  <div class="grow"><div class="gnum gr">৩</div><input type="text" placeholder="তৃতীয় লক্ষ্য..."></div>
+</div>
+
+<div class="card rc fc">
+  <div class="clabel">কাজের তালিকা</div>
+  <div id="rTasks">
+    <div class="titem"><div class="cbwrap"><input type="checkbox" class="tcb r" onchange="togTask(this,'r')"><div class="rip rr"></div></div><input type="text" class="ttxt" placeholder="কাজ লিখুন..."><span class="ppill ph" onclick="cycPri(this)">জরুরি</span></div>
+    <div class="titem"><div class="cbwrap"><input type="checkbox" class="tcb r" onchange="togTask(this,'r')"><div class="rip rr"></div></div><input type="text" class="ttxt" placeholder="কাজ লিখুন..."><span class="ppill pm" onclick="cycPri(this)">মাঝারি</span></div>
+    <div class="titem"><div class="cbwrap"><input type="checkbox" class="tcb r" onchange="togTask(this,'r')"><div class="rip rr"></div></div><input type="text" class="ttxt" placeholder="কাজ লিখুন..."><span class="ppill pl" onclick="cycPri(this)">সাধারণ</span></div>
+  </div>
+  <button class="add-btn" onclick="addTask('rTasks','r')">+ নতুন কাজ যোগ করুন</button>
+</div>
+
+<div class="card rc">
+  <div class="clabel">ইবাদত ও অভ্যাস</div>
+  <div class="hrow"><div class="hname"><span>🕌</span> ৫ ওয়াক্ত নামাজ</div><div class="htog" onclick="togH(this,'r')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>📖</span> কোরআন তেলাওয়াত</div><div class="htog" onclick="togH(this,'r')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>🌙</span> তারাবিহ নামাজ</div><div class="htog" onclick="togH(this,'r')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>🤲</span> দোয়া ও জিকির</div><div class="htog" onclick="togH(this,'r')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>🏃</span> হালকা ব্যায়াম</div><div class="htog" onclick="togH(this,'r')">✓</div></div>
+  <div class="hrow"><div class="hname"><span>📚</span> ইসলামিক পড়াশোনা</div><div class="htog" onclick="togH(this,'r')">✓</div></div>
+  <div class="hrow nprow"><div class="hname" style="font-weight:600"><span>🚫</span> No Porn <span style="font-size:11px;color:var(--pu);background:var(--pul);padding:1px 8px;border-radius:99px;margin-left:4px">আজ clean থাকুন</span></div><div class="htog" onclick="togNP(this,'r')">✓</div></div>
+</div>
+
+<div class="card rc">
+  <div class="clabel">পানি পান — ইফতার থেকে সেহরি</div>
+  <div class="ibox">🌙 রোজায় ইফতার–সেহরির মধ্যে পর্যাপ্ত পানি পান করুন</div>
+  <div class="wcups" id="rW"></div>
+  <div class="winfo"><span id="rWL">০/৮ গ্লাস</span><span style="color:var(--go);font-weight:500" id="rWP">০%</span></div>
+  <div class="mprog"><div class="mpfill r" id="rWB" style="width:0%"></div></div>
+  <div class="wnotes">
+    <div class="wnbox"><div class="wlbl">ইফতারে</div><input type="text" placeholder="পরিমাণ..."></div>
+    <div class="wnbox"><div class="wlbl">সেহরিতে</div><input type="text" placeholder="পরিমাণ..."></div>
+  </div>
+</div>
+
+<div class="card rc fc">
+  <div class="clabel">📚 বিষয় ট্র্যাকার — চেক দিলে প্রগ্রেস বাড়বে ↑</div>
+  <div class="sub-top">
+    <div><div style="font-size:12px;color:var(--mu);margin-bottom:3px">সম্পন্ন বিষয়</div><div class="sub-cnt r" id="rSC">০ / ০</div></div>
+    <div style="font-size:12px;color:var(--mu);text-align:right">বিষয় → অধ্যায় সংখ্যা → টপিক নাম</div>
+  </div>
+  <div class="sptrack"><div class="spfill r" id="rSB" style="width:0%"></div></div>
+  <div class="sub-add-form">
+    <div class="form-title">নতুন বিষয় যোগ করুন</div>
+    <div class="sub-fields">
+      <div><label>বিষয়ের নাম</label><input type="text" id="rSName" placeholder="যেমন: রসায়ন"></div>
+      <div><label>অধ্যায় সংখ্যা</label><input type="number" id="rSCh" placeholder="যেমন: ৬" min="1" max="99"></div>
+      <div><label>টপিক সংখ্যা</label><input type="number" id="rSTop" placeholder="যেমন: ১৫" min="1" max="999"></div>
+    </div>
+    <div style="margin-bottom:8px">
+      <label style="font-size:11px;color:var(--fa);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px">টপিক নাম (কমা দিয়ে আলাদা — ঐচ্ছিক)</label>
+      <input type="text" id="rSTopics" placeholder="পর্যায় সারণি, বন্ধন, বিক্রিয়া...">
+    </div>
+    <button class="btn-add-sub r" onclick="addSub('r')">+ বিষয় যোগ করুন</button>
+  </div>
+  <div id="rSList"><div class="sub-empty">এখনো কোনো বিষয় যোগ করা হয়নি।</div></div>
+</div>
+
+<div class="card rc fc">
+  <div class="clabel">📅 মাসিক সময় পরিকল্পনা — রমাদান (মাস শেষে অটো রিসেট)</div>
+  <div class="mplan-header">
+    <div><div class="mplan-month" id="rMPMonth"></div><div style="font-size:12px;color:var(--mu);margin-top:2px" id="rMPInfo"></div></div>
+    <div class="mplan-badge r">রমাদান প্ল্যান</div>
+  </div>
+  <div style="background:var(--gol);border:1px solid var(--gob);border-radius:var(--rs);padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--god);line-height:1.7">
+    🌙 রমাদানের যেকোনো দিন প্ল্যান লিখুন।&nbsp;&nbsp;🔄 <strong>মাস শেষে ইতিহাসে সংরক্ষিত হয় এবং রিসেট হয়।</strong>
+  </div>
+  <div class="mplan-section-lbl">রমাদানের দৈনিক সময়সূচি</div>
+  <div class="mplan-blocks" id="rMPBlocks"></div>
+  <button class="mplan-add" onclick="addMPBlock('r')">+ সময় ব্লক যোগ করুন</button>
+  <div class="mplan-divider"></div>
+  <div class="mplan-section-lbl">রমাদানের লক্ষ্য ও নোট</div>
+  <textarea id="rMPNote" rows="4" placeholder="এই রমাদানে কী কী অর্জন করতে চান? কোরআন খতম, তারাবিহ, বিশেষ দোয়া..." oninput="saveMPNote('r')"></textarea>
+  <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="mplan-reset-btn" onclick="manualResetMP('r')">🔄 এই মাসের প্ল্যান রিসেট করুন</button></div>
+</div>
+
+<div class="card rc fc">
+  <div class="clabel">কৃতজ্ঞতা ও রমাদানের প্রতিফলন</div>
+  <div class="rgrid">
+    <div class="ritem"><label>আজ কিসের জন্য শুকরগুজার? (৩টি)</label><textarea rows="4" placeholder="১. &#10;২. &#10;৩."></textarea></div>
+    <div class="ritem"><label>আজকের সেরা ইবাদতের অনুভূতি</label><textarea rows="4" placeholder="কোরআন বা নামাজে কী অনুভব করলেন..."></textarea></div>
+    <div class="ritem"><label>কাল কী আরও ভালো করব?</label><textarea rows="3" placeholder="ইবাদত বা কাজে উন্নতির সুযোগ..."></textarea></div>
+    <div class="ritem"><label>রমাদানের লক্ষ্য অগ্রগতি</label><textarea rows="3" placeholder="এই মাসে কী অর্জন করতে চান..."></textarea></div>
+  </div>
+</div>
+
+</div>
+</div><!-- /modeR -->
+
+<!-- ══ HISTORY MODE ══ -->
+<div id="modeH" class="hidden hist-wrap">
+  <div class="hist-filters">
+    <button class="hfilt hfa" id="hfDay" onclick="setHFilt('day')">📅 দিনের ইতিহাস</button>
+    <button class="hfilt"     id="hfMonth" onclick="setHFilt('month')">📆 মাসিক প্ল্যান ইতিহাস</button>
+    <button class="hfilt"     id="hfAll" onclick="clearHist()">🗑 সব ইতিহাস মুছুন</button>
+  </div>
+  <div id="histContent"></div>
+</div>
+
+<!-- ══ SYLLABUS MODE ══ -->
+<div id="modeS" class="hidden syl-wrap">
+
+  <!-- Overview Stats -->
+  <div class="syl-overview">
+    <div class="syl-stat"><div class="syl-stat-val" id="sylTotalSubj">০</div><div class="syl-stat-lbl">মোট বিষয়</div></div>
+    <div class="syl-stat"><div class="syl-stat-val" id="sylDoneSubj">০</div><div class="syl-stat-lbl">সম্পন্ন বিষয়</div></div>
+    <div class="syl-stat"><div class="syl-stat-val" id="sylTotalTopic">০</div><div class="syl-stat-lbl">মোট টপিক</div></div>
+    <div class="syl-stat"><div class="syl-stat-val" id="sylDoneTopic">০</div><div class="syl-stat-lbl">পড়া টপিক</div></div>
+  </div>
+
+  <!-- Master Progress Bar -->
+  <div class="syl-master-bar">
+    <div class="syl-master-top">
+      <div>
+        <div class="syl-master-title">সামগ্রিক সিলেবাস অগ্রগতি</div>
+        <div style="font-size:12px;color:var(--mu);margin-top:2px" id="sylDeadlineStatus"></div>
+      </div>
+      <div class="syl-master-pct" id="sylMasterPct">০%</div>
+    </div>
+    <div class="syl-bar-track"><div class="syl-bar-fill" id="sylMasterBar" style="width:0%"></div></div>
+    <div class="syl-deadline-row">
+      <div class="syl-deadline-info">শেষ করার সময়সীমা: <strong id="sylDeadlineText">নির্ধারিত নেই</strong></div>
+      <div id="sylDeadlineWarn"></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+        <label style="font-size:12px;color:var(--mu)">সময়সীমা পরিবর্তন:</label>
+        <input type="date" id="sylGlobalDeadline" onchange="setGlobalDeadline(this.value)" style="width:160px">
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Subject Form -->
+  <div class="syl-add-wrap">
+    <div class="syl-add-title">📝 নতুন বিষয় যোগ করুন</div>
+    <div class="syl-form-grid">
+      <div><label>বিষয়ের নাম</label><input type="text" id="sylSubjName" placeholder="যেমন: পদার্থবিজ্ঞান" onkeydown="if(event.key==='Enter')addSylSubj()"></div>
+      <div><label>অধ্যায় সংখ্যা</label><input type="number" id="sylSubjCh" placeholder="যেমন: ৮" min="0" max="99"></div>
+      <div><label>মোট টপিক সংখ্যা</label><input type="number" id="sylSubjTopN" placeholder="যেমন: ২০" min="0" max="500"></div>
+      <div><label>এই বিষয়ের শেষের তারিখ</label><input type="date" id="sylSubjDL"></div>
+    </div>
+    <div style="margin-bottom:10px">
+      <label style="font-size:10px;color:var(--fa);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:3px">টপিকের নাম (কমা দিয়ে আলাদা — ঐচ্ছিক)</label>
+      <input type="text" id="sylSubjTopics" placeholder="যেমন: গতি, বল, চাপ, তরঙ্গ, শব্দ, আলো...">
+    </div>
+    <button class="btn-add-syl" onclick="addSylSubj()">+ বিষয় যোগ করুন</button>
+  </div>
+
+  <!-- Subject List -->
+  <div id="sylSubjList">
+    <div class="syl-empty"><div class="se-icon">📚</div><p>এখনো কোনো বিষয় যোগ করা হয়নি।<br>উপরের ফর্ম থেকে বিষয় যোগ শুরু করুন।</p></div>
+  </div>
+
+</div><!-- /modeS -->
+
+<!-- Actions -->
+<div class="actions" id="mainActions">
+  <button class="btn btn-n" id="pBtn" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+  <button class="btn btn-o" onclick="resetAll()">🔄 রিসেট করুন</button>
+</div>
+
+</div>
+<script>
+/* ── Bengali ── */
+const BN='০১২৩৪৫৬৭৮৯'.split('');
+function b(n){return String(Math.round(n)).split('').map(d=>BN[+d]??d).join('')}
+
+/* ── State ── */
+let M='n';
+const MONS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const DAYS2=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const DAYS3=['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'];
+const now=new Date();
+const TODAY_KEY=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+const CUR_MONTH_KEY=`${now.getFullYear()}-${now.getMonth()}`;
+
+/* ── Mode ── */
+function setMode(m){
+  M=m;
+  document.getElementById('modeN').classList.toggle('hidden',m!=='n');
+  document.getElementById('modeR').classList.toggle('hidden',m!=='r');
+  document.getElementById('modeH').classList.toggle('hidden',m!=='h');
+  document.getElementById('modeS').classList.toggle('hidden',m!=='s');
+  document.getElementById('rBanner').classList.toggle('hidden',m!=='r');
+  document.getElementById('scWrap').classList.toggle('hidden',m==='h'||m==='s');
+  document.getElementById('mainActions').classList.toggle('hidden',m==='h'||m==='s');
+
+  document.getElementById('btnN').className='tm'+(m==='n'?' an':'');
+  document.getElementById('btnR').className='tm'+(m==='r'?' ar':'');
+  document.getElementById('btnH').className='tm'+(m==='h'?' ah':'');
+  document.getElementById('btnS').className='tm'+(m==='s'?' as':'');
+
+  const hdr=document.getElementById('hdr');
+  hdr.className='hd'+(m==='r'?' ram':m==='h'?' hist':m==='s'?' syl':'');
+  document.getElementById('hsub').textContent=
+    m==='r'?'রমাদান পরিকল্পনা':m==='h'?'বিগত দিন ও মাস':m==='s'?'সিলেবাস ট্র্যাকার':'দৈনিক পরিকল্পনা';
+  document.getElementById('clk').className='clk '+(m==='r'?'cr':m==='h'?'ch':m==='s'?'cs':'cn');
+  document.getElementById('scNum').className='sc-num '+(m==='r'?'cr':'cn');
+  document.getElementById('scBar').className='sc-bar-fi '+(m==='r'?'cr':'cn');
+  document.getElementById('scArc').style.stroke=m==='r'?'#C47A1A':'#2D5016';
+  document.getElementById('scBg').style.stroke=m==='r'?'#FDF3E0':'#E8F0DF';
+  document.getElementById('pBtn').className=m==='r'?'btn btn-rr':'btn btn-n';
+  document.documentElement.style.setProperty('--aa',m==='r'?'#C47A1A':m==='s'?'#1D9E75':'#5A8A2E');
+  document.documentElement.style.setProperty('--ag',m==='r'?'rgba(196,122,26,.12)':m==='s'?'rgba(29,158,117,.1)':'rgba(90,138,46,.1)');
+  if(m==='h') renderHist('day');
+  else if(m==='s') renderSyl();
+  else calcScore();
+}
+
+/* ── Clock ── */
+function tick(){
+  const n=new Date();
+  document.getElementById('dlbl').textContent=DAYS2[n.getDay()]+', '+b(n.getDate())+' '+MONS[n.getMonth()]+' '+b(n.getFullYear());
+  let h=n.getHours(),mi=n.getMinutes(),ap=h>=12?'PM':'AM';
+  h=h%12||12;
+  document.getElementById('clkT').textContent=String(h).split('').map(d=>BN[+d]).join('')+':'+String(mi).padStart(2,'0').split('').map(d=>BN[+d]).join('');
+  document.getElementById('clkAP').textContent=ap;
+}
+tick();setInterval(tick,1000);
+
+const EL=['','একদম নেই','খুব কম','কম','কম-মাঝারি','মাঝারি','মাঝারি-ভালো','ভালো','বেশ ভালো','অনেক বেশি','সর্বোচ্চ'];
+function upE(v,id){document.getElementById(id).textContent=b(v)+'/১০ — '+EL[v]}
+
+function setMood(el,m){
+  document.querySelectorAll('#'+(m==='n'?'nmood':'rmood')+' .mbtn').forEach(x=>x.classList.remove('mn','mr'));
+  el.classList.add(m==='n'?'mn':'mr');calcScore();
+}
+
+const PRI=[{c:'ph',l:'জরুরি'},{c:'pm',l:'মাঝারি'},{c:'pl',l:'সাধারণ'}];
+function cycPri(el){const i=PRI.findIndex(p=>el.classList.contains(p.c));const nx=PRI[(i+1)%3];PRI.forEach(p=>el.classList.remove(p.c));el.classList.add(nx.c);el.textContent=nx.l}
+
+function togTask(cb,m){
+  const item=cb.closest('.titem'),rip=cb.nextElementSibling;
+  if(cb.checked){item.classList.add(m==='n'?'fn':'fr');rip.classList.add('go2');setTimeout(()=>item.classList.remove('fn','fr'),600);setTimeout(()=>rip.classList.remove('go2'),500)}
+  item.classList.toggle('done',cb.checked);flashScore();calcScore();
+}
+function addTask(lid,m){
+  const l=document.getElementById(lid),d=document.createElement('div');
+  d.className='titem';
+  d.innerHTML=`<div class="cbwrap"><input type="checkbox" class="tcb ${m}" onchange="togTask(this,'${m}')"><div class="rip r${m}"></div></div><input type="text" class="ttxt" placeholder="কাজ লিখুন..."><span class="ppill pl" onclick="cycPri(this)">সাধারণ</span>`;
+  l.appendChild(d);d.querySelector('.ttxt').focus();calcScore();
+}
+
+function togH(el,m){
+  const was=el.dataset.on==='1';
+  el.classList.remove('dn','dr');
+  if(!was){el.classList.add(m==='n'?'dn':'dr');el.dataset.on='1';el.classList.add('hb');setTimeout(()=>el.classList.remove('hb'),400)}
+  else el.dataset.on='0';
+  flashScore();calcScore();
+}
+function togNP(el,m){
+  const was=el.dataset.on==='1';
+  el.classList.remove('dn','dr','dp');
+  if(!was){el.classList.add('dp');el.dataset.on='1';el.classList.add('hb');setTimeout(()=>el.classList.remove('hb'),400)}
+  else el.dataset.on='0';
+  flashScore();calcScore();
+}
+
+/* Water */
+function buildWater(wid,lid,pid,bid){
+  const w=document.getElementById(wid);
+  for(let i=0;i<8;i++){
+    const c=document.createElement('div');c.className='wcup';c.dataset.i=i;
+    c.onclick=function(){
+      const idx=+this.dataset.i;
+      w.querySelectorAll('.wcup').forEach((x,j)=>x.classList.toggle('wf',j<=idx));
+      const f=idx+1,p=Math.round(f/8*100);
+      document.getElementById(lid).textContent=b(f)+'/৮ গ্লাস';
+      document.getElementById(pid).textContent=b(p)+'%';
+      document.getElementById(bid).style.width=p+'%';
+      flashScore();calcScore();
+    };w.appendChild(c);
+  }
+}
+buildWater('nW','nWL','nWP','nWB');
+buildWater('rW','rWL','rWP','rWB');
+
+/* Subject Tracker */
+let subsN=[],subsR=[];
+
+function addSub(m){
+  const name=document.getElementById(m+'SName').value.trim();
+  if(!name){document.getElementById(m+'SName').focus();return}
+  const ch=parseInt(document.getElementById(m+'SCh').value)||0;
+  const top=parseInt(document.getElementById(m+'STop').value)||0;
+  const topRaw=document.getElementById(m+'STopics').value.trim();
+  const topics=topRaw?topRaw.split(',').map(t=>t.trim()).filter(Boolean):[];
+  const list=m==='n'?subsN:subsR;
+  list.push({name,chapters:ch,topicCount:top,topics,done:false,open:false});
+  document.getElementById(m+'SName').value='';
+  document.getElementById(m+'SCh').value='';
+  document.getElementById(m+'STop').value='';
+  document.getElementById(m+'STopics').value='';
+  renderSubs(m);
+}
+function togSub(m,i){const list=m==='n'?subsN:subsR;list[i].done=!list[i].done;renderSubs(m);flashScore();calcScore()}
+function togOpen(m,i){const list=m==='n'?subsN:subsR;list[i].open=!list[i].open;renderSubs(m)}
+function delSub(m,i){if(!confirm('এই বিষয়টি মুছে ফেলবেন?'))return;(m==='n'?subsN:subsR).splice(i,1);renderSubs(m);calcScore()}
+function updSubField(m,i,field,val){
+  const list=m==='n'?subsN:subsR;
+  if(field==='topics') list[i].topics=val.split(',').map(t=>t.trim()).filter(Boolean);
+  else if(field==='topicCount') list[i].topicCount=parseInt(val)||0;
+  else if(field==='chapters') list[i].chapters=parseInt(val)||0;
+  else list[i][field]=val;
+}
+function renderSubs(m){
+  const list=m==='n'?subsN:subsR;
+  const listEl=document.getElementById(m+'SList');
+  const cntEl=document.getElementById(m+'SC');
+  const barEl=document.getElementById(m+'SB');
+  const done=list.filter(s=>s.done).length,tot=list.length;
+  cntEl.textContent=b(done)+' / '+b(tot);
+  barEl.style.width=tot>0?Math.round(done/tot*100)+'%':'0%';
+  if(tot===0){listEl.innerHTML='<div class="sub-empty">এখনো কোনো বিষয় যোগ করা হয়নি।</div>';return}
+  listEl.innerHTML='';
+  list.forEach((s,i)=>{
+    const dc=s.done?(m==='n'?' sdn':' sdr'):'';
+    const div=document.createElement('div');div.className='s-item'+dc;
+    const topicsStr=s.topics.join(', ')||'';
+    div.innerHTML=`
+      <div class="s-header" onclick="togOpen('${m}',${i})">
+        <div class="s-num">${b(i+1)}</div>
+        <div class="s-name">${s.name}</div>
+        <div class="s-meta">
+          ${s.chapters?`<span class="s-badge">${b(s.chapters)} অধ্যায়</span>`:''}
+          ${s.topicCount?`<span class="s-badge">${b(s.topicCount)} টপিক</span>`:''}
+        </div>
+        <div class="s-check" onclick="event.stopPropagation();togSub('${m}',${i})">✓</div>
+      </div>
+      <div class="s-body${s.open?' open':''}">
+        <div class="s-body-grid">
+          <div><label>বিষয়ের নাম</label><input type="text" value="${s.name}" oninput="updSubField('${m}',${i},'name',this.value)"></div>
+          <div><label>অধ্যায় সংখ্যা</label><input type="number" value="${s.chapters||''}" min="0" placeholder="সংখ্যা" oninput="updSubField('${m}',${i},'chapters',this.value)"></div>
+          <div><label>টপিক সংখ্যা</label><input type="number" value="${s.topicCount||''}" min="0" placeholder="সংখ্যা" oninput="updSubField('${m}',${i},'topicCount',this.value)"></div>
+        </div>
+        <label style="font-size:11px;color:var(--fa);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px">টপিকের নামগুলো (কমা দিয়ে)</label>
+        <input type="text" value="${topicsStr}" placeholder="টপিক ১, টপিক ২..." oninput="updSubField('${m}',${i},'topics',this.value)" onclick="event.stopPropagation()" style="margin-bottom:8px">
+        ${s.topics.length?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${s.topics.map(t=>`<span style="font-size:11px;background:var(--sur2);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;color:var(--mu)">${t}</span>`).join('')}</div>`:''}
+        <div class="s-del"><button onclick="event.stopPropagation();delSub('${m}',${i})">🗑 বিষয় মুছুন</button></div>
+      </div>`;
+    listEl.appendChild(div);
+  });
+}
+
+/* Monthly Plan */
+let mpData={n:{blocks:[],note:''},r:{blocks:[],note:''}};
+
+function loadMP(){
+  ['n','r'].forEach(m=>{
+    try{
+      const raw=localStorage.getItem('mp_'+m);
+      if(raw){
+        const saved=JSON.parse(raw);
+        if(saved.key===CUR_MONTH_KEY){
+          mpData[m].blocks=saved.blocks||[];
+          mpData[m].note=saved.note||'';
+        } else {
+          // Archive old month before wiping
+          if(saved.blocks&&saved.blocks.length>0) archiveMonthPlan(m,saved);
+          mpData[m]={blocks:[],note:''};
+          localStorage.removeItem('mp_'+m);
+        }
+      }
+    }catch(e){}
+  });
+}
+function saveMP(m){
+  try{localStorage.setItem('mp_'+m,JSON.stringify({key:CUR_MONTH_KEY,blocks:mpData[m].blocks,note:mpData[m].note}))}catch(e){}
+}
+function addMPBlock(m){mpData[m].blocks.push({time:'',act:''});saveMP(m);renderMP(m)}
+function delMPBlock(m,i){mpData[m].blocks.splice(i,1);saveMP(m);renderMP(m)}
+function updMPTime(m,i,v){mpData[m].blocks[i].time=v;saveMP(m)}
+function updMPAct(m,i,v){mpData[m].blocks[i].act=v;saveMP(m)}
+function saveMPNote(m){mpData[m].note=document.getElementById(m+'MPNote').value;saveMP(m)}
+function manualResetMP(m){
+  if(!confirm('এই মাসের প্ল্যান রিসেট করবেন? পুরনো ডেটা ইতিহাসে সংরক্ষিত হবে।'))return;
+  if(mpData[m].blocks.length>0) archiveMonthPlan(m,{key:CUR_MONTH_KEY,blocks:mpData[m].blocks,note:mpData[m].note});
+  mpData[m]={blocks:[],note:''};
+  try{localStorage.removeItem('mp_'+m)}catch(e){}
+  document.getElementById(m+'MPNote').value='';
+  renderMP(m);
+}
+function renderMP(m){
+  const yr=now.getFullYear(),mo=now.getMonth();
+  const lastDay=new Date(yr,mo+1,0).getDate();
+  const daysLeft=lastDay-now.getDate();
+  document.getElementById(m+'MPMonth').textContent=MONS[mo]+' '+b(yr);
+  const infoEl=document.getElementById(m+'MPInfo');
+  if(infoEl) infoEl.textContent=daysLeft<=0?'আজ মাসের শেষ দিন।':'মাস শেষ হতে আর '+b(daysLeft)+' দিন ('+b(lastDay)+' তারিখে অটো রিসেট)';
+  const wrap=document.getElementById(m+'MPBlocks');if(!wrap)return;
+  wrap.innerHTML='';
+  if(mpData[m].blocks.length===0){
+    wrap.innerHTML=`<div style="text-align:center;padding:1.2rem;color:var(--fa);font-size:13px;background:var(--sur2);border-radius:var(--rs);border:1px dashed var(--bd)">এখনো কোনো সময় ব্লক নেই।<br>নিচের বোতামে ক্লিক করে যোগ করুন।</div>`;return;
+  }
+  mpData[m].blocks.forEach((bl,i)=>{
+    const row=document.createElement('div');row.className='mplan-row';
+    row.innerHTML=`<input type="text" class="mplan-time" value="${bl.time}" placeholder="৬:০০ AM" oninput="updMPTime('${m}',${i},this.value)"><span style="color:var(--fa);font-size:14px;flex-shrink:0">—</span><input type="text" class="mplan-act" value="${bl.act}" placeholder="এই সময়ে কী করবেন..." oninput="updMPAct('${m}',${i},this.value)"><button class="mplan-del" onclick="delMPBlock('${m}',${i})">×</button>`;
+    wrap.appendChild(row);
+  });
+}
+function initMP(){loadMP();['n','r'].forEach(m=>{renderMP(m);document.getElementById(m+'MPNote').value=mpData[m].note||''})}
+initMP();
+
+/* ══════════════════════════
+   HISTORY SYSTEM
+══════════════════════════ */
+
+/* Archive monthly plan */
+function archiveMonthPlan(m,data){
+  try{
+    const key='hist_month_'+data.key+'_'+m;
+    const existing=JSON.parse(localStorage.getItem(key)||'null');
+    if(!existing) localStorage.setItem(key,JSON.stringify(data));
+  }catch(e){}
+}
+
+/* Save today's daily snapshot (called on calcScore) */
+let saveTimer=null;
+function scheduleDailySave(snapshot){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{localStorage.setItem('hist_day_'+TODAY_KEY,JSON.stringify(snapshot))}catch(e){}
+  },1500);
+}
+
+/* Get all history keys */
+function getHistKeys(type){
+  const keys=[];
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k&&k.startsWith('hist_'+type+'_')) keys.push(k);
+    }
+  }catch(e){}
+  return keys.sort().reverse();
+}
+
+/* ── Render History ── */
+let curHFilt='day';
+function setHFilt(f){
+  curHFilt=f;
+  document.getElementById('hfDay').className='hfilt'+(f==='day'?' hfa':'');
+  document.getElementById('hfMonth').className='hfilt'+(f==='month'?' hfa':'');
+  document.getElementById('hfAll').className='hfilt';
+  renderHist(f);
+}
+
+function renderHist(f){
+  const cont=document.getElementById('histContent');
+  if(f==='day') renderDayHist(cont);
+  else renderMonthHist(cont);
+}
+
+function scoreColor(pct){
+  if(pct>=80) return 'score-s4';
+  if(pct>=50) return 'score-s3';
+  if(pct>=25) return 'score-s2';
+  return 'score-s1';
+}
+function arcColor(pct){
+  if(pct>=80) return '#2D5016';
+  if(pct>=50) return '#5A8A2E';
+  if(pct>=25) return '#C47A1A';
+  return '#F09595';
+}
+
+function renderDayHist(cont){
+  const keys=getHistKeys('day');
+  if(keys.length===0){
+    cont.innerHTML=`<div class="hist-empty"><div class="he-icon">📅</div><p>এখনো কোনো দৈনিক ইতিহাস নেই।<br>আজ কাজ শুরু করলে ইতিহাস জমা হবে।</p></div>`;return;
+  }
+  cont.innerHTML=`<div class="hist-section-title">দৈনিক ইতিহাস — ${b(keys.length)}টি দিনের রেকর্ড</div>`;
+  keys.forEach(k=>{
+    try{
+      const d=JSON.parse(localStorage.getItem(k));
+      if(!d)return;
+      const dateStr=k.replace('hist_day_','');
+      const [yr,mo,dy]=dateStr.split('-').map(Number);
+      const dateObj=new Date(yr,mo-1,dy);
+      const dayName=DAYS3[dateObj.getDay()];
+      const pct=d.score||0;
+      const circ=201.1-(pct/100*201.1);
+      const col=arcColor(pct);
+      const scCls=scoreColor(pct);
+      const card=document.createElement('div');
+      card.className='hday-card';
+      card.innerHTML=`
+        <div class="hday-header" onclick="togHDayCard(this.parentElement)">
+          <div class="hday-date">
+            <div class="hd-day">${dayName}</div>
+            <div class="hd-full">${b(dy)} ${MONS[mo-1]} ${b(yr)}</div>
+          </div>
+          <div class="hday-score-circle">
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <circle cx="26" cy="26" r="22" fill="none" stroke="#E8F0DF" stroke-width="5"/>
+              <circle cx="26" cy="26" r="22" fill="none" stroke="${col}" stroke-width="5"
+                stroke-dasharray="138.2" stroke-dashoffset="${138.2-(pct/100*138.2)}" stroke-linecap="round"
+                style="transform:rotate(-90deg);transform-origin:center"/>
+            </svg>
+            <div class="hday-score-num ${scCls}">${b(pct)}%</div>
+          </div>
+          <div class="hday-stats">
+            <div class="hstat"><div class="hstat-val">${b(d.tasksDone||0)}/${b(d.tasksTotal||0)}</div><div class="hstat-lbl">কাজ সম্পন্ন</div></div>
+            <div class="hstat"><div class="hstat-val">${b(d.habitsDone||0)}/${b(d.habitsTotal||0)}</div><div class="hstat-lbl">অভ্যাস</div></div>
+            <div class="hstat"><div class="hstat-val">${b(d.subsDone||0)}/${b(d.subsTotal||0)}</div><div class="hstat-lbl">বিষয়</div></div>
+            <div class="hstat"><div class="hstat-val">${b(d.water||0)}/৮</div><div class="hstat-lbl">পানি</div></div>
+          </div>
+          <div class="hday-mood">${d.mood||'😐'}</div>
+          <div class="hday-chevron">▼</div>
+        </div>
+        <div class="hday-body">
+          <div class="hday-body-grid">
+            <div class="hdb-section">
+              <div class="hdb-title">✅ সম্পন্ন কাজসমূহ</div>
+              ${d.tasks&&d.tasks.length?d.tasks.map(t=>`<div class="hdb-item"><span class="${t.done?'hdi-check':'hdi-cross'}">${t.done?'✓':'○'}</span>${t.text||'(খালি)'}</div>`).join(''):'<div class="hdb-empty">কোনো কাজ নেই</div>'}
+            </div>
+            <div class="hdb-section">
+              <div class="hdb-title">💪 অভ্যাসের অগ্রগতি</div>
+              ${d.habits&&d.habits.length?d.habits.map(h=>`<div class="hdb-item${h.np?' np-done':''}"><span class="${h.done?(h.np?'hdi-check':'hdi-check'):'hdi-cross'}">${h.done?'✓':'○'}</span>${h.name}</div>`).join(''):'<div class="hdb-empty">কোনো তথ্য নেই</div>'}
+            </div>
+            <div class="hdb-section">
+              <div class="hdb-title">📚 পড়া বিষয়সমূহ</div>
+              ${d.subjects&&d.subjects.length?d.subjects.map(s=>`<div class="hdb-item"><span class="${s.done?'hdi-check':'hdi-cross'}">${s.done?'✓':'○'}</span>${s.name}${s.chapters?' ('+b(s.chapters)+' অধ্যায়)':''}</div>`).join(''):'<div class="hdb-empty">কোনো বিষয় যোগ করা হয়নি</div>'}
+            </div>
+            <div class="hdb-section">
+              <div class="hdb-title">ℹ️ সারসংক্ষেপ</div>
+              <div class="hdb-item"><span class="hdi-check">💧</span>পানি: ${b(d.water||0)}/৮ গ্লাস</div>
+              <div class="hdb-item"><span class="hdi-check">⚡</span>শক্তি: ${d.energy?b(d.energy)+'/১০':'তথ্য নেই'}</div>
+              <div class="hdb-item"><span class="hdi-check">📊</span>স্কোর: ${b(pct)}%</div>
+              ${d.noPorn!==undefined?`<div class="hdb-item np-done"><span class="hdi-check">🚫</span>No Porn: ${d.noPorn?'✓ Clean':'✗ মানা হয়নি'}</div>`:''}
+            </div>
+          </div>
+        </div>`;
+      cont.appendChild(card);
+    }catch(e){}
+  });
+}
+
+function renderMonthHist(cont){
+  const nKeys=getHistKeys('month');
+  if(nKeys.length===0){
+    cont.innerHTML=`<div class="hist-empty"><div class="he-icon">📆</div><p>এখনো কোনো মাসিক প্ল্যান সংরক্ষিত নেই।<br>মাস শেষ হলে বা ম্যানুয়ালি রিসেট করলে<br>এখানে দেখা যাবে।</p></div>`;return;
+  }
+  cont.innerHTML=`<div class="hist-section-title">মাসিক প্ল্যান ইতিহাস — ${b(nKeys.length)}টি মাসের রেকর্ড</div>`;
+  nKeys.forEach(k=>{
+    try{
+      const d=JSON.parse(localStorage.getItem(k));
+      if(!d)return;
+      const modeLabel=k.endsWith('_n')?'☀️ সাধারণ':'🌙 রমাদান';
+      // parse key: hist_month_YYYY-M_m
+      const parts=k.replace('hist_month_','').split('_');
+      const [yr,moIdx]=parts[0].split('-').map(Number);
+      const monthName=MONS[moIdx]+' '+b(yr);
+      const blockCount=d.blocks?d.blocks.length:0;
+      const card=document.createElement('div');card.className='hmonth-card';
+      let blocksHtml=d.blocks&&d.blocks.length?
+        d.blocks.map(bl=>`<div class="hmonth-block-row"><div class="hmonth-time">${bl.time||'—'}</div><div class="hmonth-act">${bl.act||'(খালি)'}</div></div>`).join(''):
+        '<div style="font-size:13px;color:var(--fa);text-align:center;padding:8px">কোনো সময় ব্লক ছিল না</div>';
+      card.innerHTML=`
+        <div class="hmonth-header" onclick="this.parentElement.classList.toggle('open');this.nextElementSibling.style.display=this.parentElement.classList.contains('open')?'block':'none'">
+          <div>
+            <div class="hmonth-title">${monthName}</div>
+            <div class="hmonth-meta">${modeLabel} &nbsp;·&nbsp; ${b(blockCount)}টি সময় ব্লক</div>
+          </div>
+          <span style="color:var(--fa);font-size:18px">▼</span>
+        </div>
+        <div class="hmonth-body" style="display:none">
+          <div style="font-size:12px;font-weight:500;color:var(--fa);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">সময়সূচি</div>
+          ${blocksHtml}
+          ${d.note?`<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)"><div style="font-size:12px;font-weight:500;color:var(--fa);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">মাসের লক্ষ্য ও নোট</div><div style="font-size:13px;color:var(--mu);line-height:1.7;white-space:pre-wrap">${d.note}</div></div>`:''}
+        </div>`;
+      cont.appendChild(card);
+    }catch(e){}
+  });
+}
+
+function togHDayCard(card){card.classList.toggle('open')}
+
+function clearHist(){
+  if(!confirm('সমস্ত ইতিহাস মুছে ফেলবেন? এটি পুনরুদ্ধার করা যাবে না।'))return;
+  try{
+    const toRemove=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('hist_'))toRemove.push(k)}
+    toRemove.forEach(k=>localStorage.removeItem(k));
+  }catch(e){}
+  renderHist(curHFilt);
+}
+
+/* ══ SCORE & AUTO-SAVE ══ */
+const MSGS=['এখনো শুরু হয়নি!','দারুণ শুরু!','ভালো চলছে!','অর্ধেক পথ পার!','প্রায় শেষ!','অসাধারণ! 🎉'];
+function flashScore(){const sn=document.getElementById('scNum');sn.classList.remove('flash');void sn.offsetWidth;sn.classList.add('flash')}
+
+function calcScore(){
+  const me=document.getElementById(M==='n'?'modeN':'modeR');
+  const taskEls=me.querySelectorAll('.titem');
+  const dT=me.querySelectorAll('.titem.done').length;
+  const habEls=me.querySelectorAll('.htog');
+  const habits=me.querySelectorAll('.htog[data-on="1"]').length;
+  const mood=me.querySelector('.mbtn.mn,.mbtn.mr');
+  const water=me.querySelectorAll('.wcup.wf').length;
+  const subs=M==='n'?subsN:subsR;
+  const dS=subs.filter(s=>s.done).length,tS=subs.length;
+  const tSc=taskEls.length>0?dT/taskEls.length:0;
+  const hSc=habEls.length>0?habits/habEls.length:0;
+  const sSc=tS>0?dS/tS:0;
+  const pct=Math.min(100,Math.round((tSc*.30+hSc*.20+sSc*.30+(mood?1:0)*.05+(water/8)*.15)*100));
+
+  document.getElementById('scNum').textContent=b(pct)+'%';
+  document.getElementById('scPct').textContent=b(pct)+'%';
+  document.getElementById('scBar').style.width=pct+'%';
+  document.getElementById('scArc').style.strokeDashoffset=201.1-(pct/100*201.1);
+  document.getElementById('scMsg').textContent=MSGS[Math.min(5,Math.floor(pct/20))];
+
+  // Collect snapshot for history
+  const moodEl=me.querySelector('.mbtn.mn,.mbtn.mr');
+  const moodEmoji=moodEl?moodEl.textContent.trim()[0]:'😐';
+
+  const tasksSnap=Array.from(taskEls).map(t=>({
+    text:t.querySelector('.ttxt').value||'',
+    done:t.classList.contains('done')
+  }));
+
+  const habitsSnap=Array.from(habEls).map(h=>{
+    const row=h.closest('.hrow');
+    const nameEl=row?row.querySelector('.hname'):null;
+    const nameText=nameEl?nameEl.textContent.trim():'অভ্যাস';
+    const isNP=row?row.classList.contains('nprow'):false;
+    return{name:nameText,done:h.dataset.on==='1',np:isNP};
+  });
+
+  const npEl=me.querySelector('.nprow .htog');
+  const npDone=npEl?npEl.dataset.on==='1':undefined;
+
+  const energyEl=me.querySelector('input[type=range]');
+  const energy=energyEl?parseInt(energyEl.value):null;
+
+  const snap={
+    score:pct,mode:M,
+    tasksDone:dT,tasksTotal:taskEls.length,
+    habitsDone:habits,habitsTotal:habEls.length,
+    subsDone:dS,subsTotal:tS,
+    water,mood:moodEmoji,energy,
+    noPorn:npDone,
+    tasks:tasksSnap,
+    habits:habitsSnap,
+    subjects:subs.map(s=>({name:s.name,done:s.done,chapters:s.chapters,topicCount:s.topicCount}))
+  };
+  scheduleDailySave(snap);
+}
+
+/* ══════════════════════════
+   SYLLABUS TRACKER
+══════════════════════════ */
+
+// sylSubjects: [{name, chapters, topicCount, deadline, topics:[{name,done}], done}]
+let sylSubjects = [];
+let sylGlobalDeadline = '';
+
+function loadSyl(){
+  try{
+    const raw=localStorage.getItem('syl_data');
+    if(raw){const d=JSON.parse(raw);sylSubjects=d.subjects||[];sylGlobalDeadline=d.globalDeadline||''}
+  }catch(e){}
+}
+function saveSyl(){
+  try{localStorage.setItem('syl_data',JSON.stringify({subjects:sylSubjects,globalDeadline:sylGlobalDeadline}))}catch(e){}
+}
+
+function setGlobalDeadline(val){
+  sylGlobalDeadline=val;saveSyl();renderSyl();
+}
+
+function addSylSubj(){
+  const name=document.getElementById('sylSubjName').value.trim();
+  if(!name){document.getElementById('sylSubjName').focus();return}
+  const ch=parseInt(document.getElementById('sylSubjCh').value)||0;
+  const topN=parseInt(document.getElementById('sylSubjTopN').value)||0;
+  const dl=document.getElementById('sylSubjDL').value||'';
+  const topRaw=document.getElementById('sylSubjTopics').value.trim();
+  const topicNames=topRaw?topRaw.split(',').map(t=>t.trim()).filter(Boolean):[];
+  // Build topics array: use names if given, else generate numbered stubs
+  let topics=[];
+  if(topicNames.length>0){
+    topics=topicNames.map(t=>({name:t,done:false}));
+  } else if(topN>0){
+    for(let i=1;i<=topN;i++) topics.push({name:'টপিক '+b(i),done:false});
+  }
+  sylSubjects.push({name,chapters:ch,topicCount:topN||topicNames.length,deadline:dl,topics,done:false,open:false});
+  // clear form
+  ['sylSubjName','sylSubjCh','sylSubjTopN','sylSubjTopics'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('sylSubjDL').value='';
+  saveSyl();renderSyl();
+}
+
+function togSylSubjDone(i){
+  const s=sylSubjects[i];
+  s.done=!s.done;
+  // also mark all topics
+  if(s.done) s.topics.forEach(t=>t.done=true);
+  saveSyl();renderSyl();
+}
+
+function togSylTopic(si,ti){
+  sylSubjects[si].topics[ti].done=!sylSubjects[si].topics[ti].done;
+  // auto-check subject if all topics done
+  if(sylSubjects[si].topics.length>0 && sylSubjects[si].topics.every(t=>t.done))
+    sylSubjects[si].done=true;
+  else sylSubjects[si].done=false;
+  saveSyl();renderSyl();
+}
+
+function togSylOpen(i){sylSubjects[i].open=!sylSubjects[i].open;renderSyl()}
+
+function delSylSubj(i){
+  if(!confirm('এই বিষয়টি মুছে ফেলবেন?'))return;
+  sylSubjects.splice(i,1);saveSyl();renderSyl();
+}
+
+function addSylTopic(i){
+  const inp=document.getElementById('sylNewTopic_'+i);
+  const name=inp.value.trim();if(!name)return;
+  sylSubjects[i].topics.push({name,done:false});
+  sylSubjects[i].topicCount=sylSubjects[i].topics.length;
+  inp.value='';saveSyl();renderSyl();
+  // re-open
+  sylSubjects[i].open=true;
+}
+
+function updSylDeadline(i,val){sylSubjects[i].deadline=val;saveSyl();renderSyl()}
+
+function deadlineStatus(dl){
+  if(!dl) return null;
+  const today=new Date();today.setHours(0,0,0,0);
+  const end=new Date(dl);end.setHours(0,0,0,0);
+  const diff=Math.round((end-today)/(1000*60*60*24));
+  return diff;
+}
+
+function dlClass(diff){
+  if(diff===null) return '';
+  if(diff<0) return 'deadline-late';
+  if(diff<=7) return 'deadline-mid';
+  return 'deadline-ok';
+}
+function dlText(diff){
+  if(diff===null) return '';
+  if(diff<0) return `${b(Math.abs(diff))} দিন পার হয়ে গেছে ⚠️`;
+  if(diff===0) return 'আজই শেষ করতে হবে!';
+  return `${b(diff)} দিন বাকি`;
+}
+
+function formatDate(dl){
+  if(!dl) return '';
+  const [y,m,d]=dl.split('-');
+  return b(+d)+' '+MONS[+m-1]+' '+b(y);
+}
+
+function renderSyl(){
+  const total=sylSubjects.length;
+  const doneSub=sylSubjects.filter(s=>s.done).length;
+  const totalTop=sylSubjects.reduce((a,s)=>a+s.topics.length,0);
+  const doneTop=sylSubjects.reduce((a,s)=>a+s.topics.filter(t=>t.done).length,0);
+  const pct=totalTop>0?Math.round(doneTop/totalTop*100):total>0?Math.round(doneSub/total*100):0;
+
+  document.getElementById('sylTotalSubj').textContent=b(total);
+  document.getElementById('sylDoneSubj').textContent=b(doneSub);
+  document.getElementById('sylTotalTopic').textContent=b(totalTop);
+  document.getElementById('sylDoneTopic').textContent=b(doneTop);
+  document.getElementById('sylMasterPct').textContent=b(pct)+'%';
+  document.getElementById('sylMasterBar').style.width=pct+'%';
+
+  // Global deadline
+  const gdl=sylGlobalDeadline;
+  const gInp=document.getElementById('sylGlobalDeadline');
+  if(gInp&&!gInp.value&&gdl) gInp.value=gdl;
+  const gDiff=deadlineStatus(gdl);
+  document.getElementById('sylDeadlineText').textContent=gdl?formatDate(gdl):'নির্ধারিত নেই';
+  const warnEl=document.getElementById('sylDeadlineWarn');
+  if(gDiff!==null){
+    const wCls=dlClass(gDiff);
+    warnEl.innerHTML=`<span class="syl-deadline-warn ${wCls}">${dlText(gDiff)}</span>`;
+    const daysPerc=gDiff<0?'মেয়াদ উত্তীর্ণ':pct<100?`আর ${b(gDiff)} দিনে ${b(100-pct)}% বাকি`:'সম্পন্ন! 🎉';
+    document.getElementById('sylDeadlineStatus').textContent=daysPerc;
+  } else {
+    warnEl.innerHTML='';
+    document.getElementById('sylDeadlineStatus').textContent='';
+  }
+
+  const listEl=document.getElementById('sylSubjList');
+  if(total===0){
+    listEl.innerHTML='<div class="syl-empty"><div class="se-icon">📚</div><p>এখনো কোনো বিষয় যোগ করা হয়নি।<br>উপরের ফর্ম থেকে বিষয় যোগ শুরু করুন।</p></div>';
+    return;
+  }
+  listEl.innerHTML='';
+  sylSubjects.forEach((s,si)=>{
+    const tTotal=s.topics.length;
+    const tDone=s.topics.filter(t=>t.done).length;
+    const sPct=tTotal>0?Math.round(tDone/tTotal*100):s.done?100:0;
+    const diff=deadlineStatus(s.deadline||sylGlobalDeadline);
+    const dc=dlClass(diff);
+
+    const card=document.createElement('div');
+    card.className='syl-subj'+(s.done?' all-done':'')+(s.open?' open':'');
+
+    const topicsHtml=s.topics.map((t,ti)=>`
+      <div class="syl-topic-item${t.done?' tdone':''}" onclick="togSylTopic(${si},${ti})">
+        <div class="syl-tcheck">✓</div>
+        <div class="syl-topic-name">${t.name}</div>
+      </div>`).join('');
+
+    card.innerHTML=`
+      <div class="syl-subj-header" onclick="togSylOpen(${si})">
+        <div class="syl-subj-left">
+          <div class="syl-subj-name">${s.name}</div>
+          <div class="syl-subj-meta">
+            ${s.chapters?`<span class="syl-subj-tag">${b(s.chapters)} অধ্যায়</span>`:''}
+            ${tTotal?`<span class="syl-subj-tag">${b(tDone)}/${b(tTotal)} টপিক</span>`:''}
+            ${diff!==null?`<span class="syl-subj-tag ${dc}">${dlText(diff)}</span>`:''}
+          </div>
+        </div>
+        <div class="syl-subj-pbar">
+          <div class="syl-subj-pbar-track"><div class="syl-subj-pbar-fill" style="width:${sPct}%"></div></div>
+          <div class="syl-subj-pbar-num">${b(sPct)}%</div>
+        </div>
+        <div class="syl-subj-check${s.done?' done':''}" onclick="event.stopPropagation();togSylSubjDone(${si})">✓</div>
+        <div class="syl-subj-chevron">▼</div>
+      </div>
+      <div class="syl-subj-body">
+        <div class="syl-topics-title">টপিকসমূহ — ক্লিক করলে সম্পন্ন হিসেবে চিহ্নিত হবে</div>
+        ${tTotal>0?`<div class="syl-topics-grid">${topicsHtml}</div>`:'<div style="font-size:13px;color:var(--fa);margin-bottom:10px">এখনো কোনো টপিক নেই। নিচে যোগ করুন।</div>'}
+        <div class="syl-add-topic">
+          <input type="text" id="sylNewTopic_${si}" placeholder="নতুন টপিক যোগ করুন..." onkeydown="if(event.key==='Enter')addSylTopic(${si})">
+          <button onclick="addSylTopic(${si})">+ টপিক</button>
+        </div>
+        <div class="syl-subj-actions">
+          <div class="syl-subj-edit">
+            <label style="font-size:11px;color:var(--fa);align-self:center">শেষের তারিখ:</label>
+            <input type="date" value="${s.deadline||''}" onchange="updSylDeadline(${si},this.value)" style="width:150px">
+          </div>
+          <button class="syl-del-btn" onclick="delSylSubj(${si})">🗑 বিষয় মুছুন</button>
+        </div>
+      </div>`;
+    listEl.appendChild(card);
+  });
+}
+
+// Load syllabus on start
+loadSyl();
+
+function resetAll(){if(!confirm('সব তথ্য মুছে নতুন করে শুরু করবেন?'))return;location.reload()}
+
+/* ══════════════════════════
+   PWA — Service Worker Registration
+══════════════════════════ */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+/* ══════════════════════════
+   FIREBASE SYNC (বিকল্প)
+   Firebase চালু করতে নিচের firebaseConfig-এ
+   আপনার নিজের Firebase project-এর তথ্য বসান।
+   তারপর USE_FIREBASE = true করুন।
+══════════════════════════ */
+const USE_FIREBASE = false; // ← true করুন Firebase চালু করতে
+
+const firebaseConfig = {
+  apiKey:            "আপনার-apiKey",
+  authDomain:        "আপনার-project.firebaseapp.com",
+  projectId:         "আপনার-project-id",
+  storageBucket:     "আপনার-project.appspot.com",
+  messagingSenderId: "আপনার-senderId",
+  appId:             "আপনার-appId"
+};
+
+if(USE_FIREBASE){
+  // Firebase SDK dynamically load
+  const fbScript = document.createElement('script');
+  fbScript.type = 'module';
+  fbScript.textContent = `
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot }
+      from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+    import { getAuth, signInAnonymously, onAuthStateChanged }
+      from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+
+    const app  = initializeApp(${JSON.stringify(firebaseConfig)});
+    const db   = getFirestore(app);
+    const auth = getAuth(app);
+
+    // ── Anonymous login (কোনো password ছাড়া) ──
+    signInAnonymously(auth);
+
+    onAuthStateChanged(auth, async user => {
+      if(!user) return;
+      const uid = user.uid;
+      window._fbUid = uid;
+
+      // প্রথমবার — cloud থেকে data load
+      const snap = await getDoc(doc(db,'users', uid));
+      if(snap.exists()){
+        const d = snap.data();
+        try{
+          if(d.syl)      { window._sylSubjects = JSON.parse(d.syl); }
+          if(d.mp_n)     { localStorage.setItem('mp_n', d.mp_n); }
+          if(d.mp_r)     { localStorage.setItem('mp_r', d.mp_r); }
+        }catch(e){}
+        location.reload(); // data নিয়ে reload
+      }
+
+      // real-time sync — অন্য device থেকে পরিবর্তন হলে সাথে সাথে update
+      onSnapshot(doc(db,'users', uid), snap2 => {
+        if(!snap2.metadata.hasPendingWrites) return; // নিজের write ignore
+      });
+
+      // ── প্রতি ৩০ সেকেন্ডে cloud-এ save ──
+      setInterval(async () => {
+        if(!window._fbUid) return;
+        await setDoc(doc(db,'users', window._fbUid), {
+          syl:   JSON.stringify(window._sylSubjects || []),
+          mp_n:  localStorage.getItem('mp_n') || '',
+          mp_r:  localStorage.getItem('mp_r') || '',
+          hist:  JSON.stringify(
+            Object.keys(localStorage)
+              .filter(k => k.startsWith('hist_'))
+              .reduce((o,k) => ({...o,[k]: localStorage.getItem(k)}), {})
+          ),
+          updatedAt: new Date().toISOString()
+        }, {merge: true});
+      }, 30000);
+    });
+  `;
+  document.head.appendChild(fbScript);
+
+  // Firebase status bar
+  const bar = document.createElement('div');
+  bar.id = 'fbBar';
+  bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#0F6E56;color:#fff;font-size:12px;text-align:center;padding:4px;font-family:Hind Siliguri,sans-serif;z-index:999;display:none';
+  bar.textContent = '☁️ Firebase sync চালু আছে';
+  document.body.appendChild(bar);
+  setTimeout(()=>{bar.style.display='block';setTimeout(()=>bar.style.display='none',3000)},2000);
+}
+
+</script>
+</body>
+</html>

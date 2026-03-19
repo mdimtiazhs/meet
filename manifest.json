@@ -1,0 +1,38 @@
+{
+  "name": "দৈনিক উৎপাদনশীলতা শিট",
+  "short_name": "প্রোডাক্টিভিটি",
+  "description": "আপনার প্রতিদিনের পরিকল্পনা, সিলেবাস ও ইতিহাস এক জায়গায়",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EF",
+  "theme_color": "#2D5016",
+  "lang": "bn",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%232D5016'/><text x='96' y='130' font-size='100' text-anchor='middle'>📋</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='80' fill='%232D5016'/><text x='256' y='340' font-size='280' text-anchor='middle'>📋</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "education"],
+  "shortcuts": [
+    {
+      "name": "আজকের শিট",
+      "url": "/?tab=normal",
+      "description": "দৈনিক পরিকল্পনা খুলুন"
+    },
+    {
+      "name": "সিলেবাস",
+      "url": "/?tab=syllabus",
+      "description": "সিলেবাস ট্র্যাকার খুলুন"
+    }
+  ]
+}
